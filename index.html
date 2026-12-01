@@ -575,5 +575,24 @@ window.addEventListener("hashchange", () => {
   if (location.hash === "#black" && bfAtiva) { atual = "todos"; desenhar(); const el = document.getElementById("black"); if (el) el.scrollIntoView({block:"start"}); }
 });
 </script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+(function(){
+  function ev(n){ try{ window.va('pageview',{route:'/evento/'+n, path:'/evento/'+n}); }catch(e){} }
+  document.addEventListener('click', function(e){
+    var add = e.target.closest && e.target.closest('.btn.add');
+    if (add && add.getAttribute('aria-pressed') !== 'true') {
+      ev('adicionou-peca');
+      try { if (!sessionStorage.getItem('ss_sac')) { sessionStorage.setItem('ss_sac','1'); ev('montou-sacola'); } } catch(_) {}
+    }
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (a) {
+      var h = decodeURIComponent(a.getAttribute('href') || '');
+      if (a.id === 'sac-enviar') ev('enviou-pedido-sacola');
+      else if (h.indexOf('ser avisada') >= 0) ev('avise-me');
+      else if (h.indexOf('text=') >= 0 && (a.id === 'dlg-so' || a.id === 'dlg-pedir' || a.className.indexOf('so-whats') >= 0)) ev('enviou-pedido-peca');
+    }
+  }, true);
+})();</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
