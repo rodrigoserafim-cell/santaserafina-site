@@ -370,7 +370,11 @@ dialog{background:var(--fundo)}
 .z-x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;color:#fff;z-index:2}
 #zoom .seta{position:fixed;background:rgba(0,0,0,.35);color:#fff}
 .z-cont{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;color:#ddd;font-size:.85rem;letter-spacing:.12em;margin:0}
-</style>
+.tp-shop{visibility:hidden}
+    .filtros{transition:opacity .25s ease}
+    .filtros:not(.solta){opacity:0;pointer-events:none}
+    #filtros-marco{height:1px}
+    </style>
 </head>
 <body>
 <div class="bf-faixa bf-only" hidden><b>Black Friday</b> · medalhas de R$&nbsp;89 por R$&nbsp;69 · <a href="#black">até&nbsp;30/11</a></div>
@@ -392,7 +396,7 @@ dialog{background:var(--fundo)}
   <nav class="shop-lista" id="shop-lista"></nav>
 </section>
 
-<nav class="filtros" aria-label="Categorias"><div class="filtros-row"><div class="filtros-in" id="filtros"></div><button class="lupa" id="lupa" type="button" aria-label="Pesquisar peças" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div><div class="busca" id="busca" hidden><input id="q" type="text" enterkeyhint="search" placeholder="Pesquisar: quartzo, terço, Milagrosa…" autocomplete="off" aria-label="Pesquisar peças"><button class="busca-x" id="qx" type="button" aria-label="Fechar pesquisa">×</button></div></nav>
+<div id="filtros-marco" aria-hidden="true"></div><nav class="filtros" aria-label="Categorias"><div class="filtros-row"><div class="filtros-in" id="filtros"></div><button class="lupa" id="lupa" type="button" aria-label="Pesquisar peças" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button></div><div class="busca" id="busca" hidden><input id="q" type="text" enterkeyhint="search" placeholder="Pesquisar: quartzo, terço, Milagrosa…" autocomplete="off" aria-label="Pesquisar peças"><button class="busca-x" id="qx" type="button" aria-label="Fechar pesquisa">×</button></div></nav>
 <main class="wrap" id="lista"></main>
 
 <section class="wrap secao" id="embalagem">
@@ -778,7 +782,13 @@ window.addEventListener("hashchange", () => {
   if (location.hash === "#black" && bfAtiva) { atual = "todos"; desenhar(); const el = document.getElementById("black"); if (el) el.scrollIntoView({block:"start"}); }
 });
 </script>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+<script>
+    (function(){var m=document.getElementById("filtros-marco"),f=document.querySelector(".filtros");if(!m||!f)return;
+    function upd(){f.classList.toggle("solta", m.getBoundingClientRect().top < 100);}
+    if("IntersectionObserver" in window){new IntersectionObserver(upd,{rootMargin:"-100px 0px 0px 0px"}).observe(m);}
+    window.addEventListener("scroll",upd,{passive:true});upd();})();
+    </script>
+    <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 (function(){
   function ev(n){ try{ window.va('pageview',{route:'/evento/'+n, path:'/evento/'+n}); }catch(e){} }
   document.addEventListener('click', function(e){
