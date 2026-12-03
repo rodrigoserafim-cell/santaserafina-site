@@ -259,6 +259,11 @@ body{font-family:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;f
 .orn{width:min(62vw,240px);height:auto;margin:22px auto 0;display:block;opacity:.8}
 .hero-band .orn{filter:brightness(.55) saturate(.5) hue-rotate(150deg)}
 @media (min-width:820px){.hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.hero-foto{height:auto;aspect-ratio:4/5}.hero-band{display:flex;flex-direction:column;justify-content:center}}
+.pombas{width:min(64vw,250px);height:auto;margin:26px auto 0;display:block}
+.guir{width:min(86vw,460px);height:auto;display:block;margin:0 auto 22px}
+.guir.inv{transform:scaleY(-1);margin:22px auto 0}
+.pe-flor{width:min(52vw,200px);height:auto;display:block;margin:26px auto 0;opacity:.85}
+.secao .intro::after{content:"";display:block;width:150px;height:36px;margin:20px auto 0;background:url(img/ss-flor-oliva.png) center/contain no-repeat;opacity:.75}
 /* menu shop */
 .shop{max-width:1120px;margin:0 auto;padding:38px 24px 34px}
 .eti{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--suave);margin:0 0 14px}
@@ -317,7 +322,7 @@ dialog{background:var(--fundo)}
 /* rodapé */
 .pe{text-align:center;margin-top:50px}
 .pe-band{background:#A5A88B;color:#2D2E1B;padding:34px 20px 36px}
-.pe-band .orn{margin:0 auto 14px;filter:brightness(.5)}
+
 .pe-frase{font-family:"kinesis-pro-3",Georgia,serif;font-size:clamp(1.6rem,7vw,2.2rem);margin:0}
 .pe-sub{font-family:"kinesis-pro-3",Georgia,serif;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;margin:10px 0 0}
 .pe-mono{width:62px;height:auto;margin:40px auto 0;display:block}
@@ -338,7 +343,7 @@ dialog{background:var(--fundo)}
   <div class="hero-band">
     <h1>Feito à mão.<br>Fé &amp; Arte.</h1>
     <p>Presentes com significado, criados no nosso ateliê.</p>
-    <img class="orn" src="img/ss-divisor.png" alt="" width="411" height="110">
+    <img class="pombas" src="img/ss-pombas-azul.png" alt="" width="1000" height="742">
   </div>
 </section>
 <section class="shop" id="shop" aria-label="Categorias">
@@ -371,12 +376,14 @@ dialog{background:var(--fundo)}
 
 <footer class="pe">
   <div class="pe-band">
-    <img class="orn" src="img/ss-divisor.png" alt="" width="411" height="110">
+    <img class="guir" src="img/ss-guirlanda-oliva.png" alt="" width="1000" height="246">
     <p class="pe-frase">Presentes com significado</p>
     <p class="pe-sub">Feito à mão · Fé &amp; Arte</p>
+    <img class="guir inv" src="img/ss-guirlanda-oliva.png" alt="" width="1000" height="246">
   </div>
   <img class="pe-mono" src="img/ss-mono.png" alt="S·S" width="206" height="282">
   <p class="pe-info"><a href="https://instagram.com/serafinasanta" target="_blank" rel="noopener">@serafinasanta</a><br><a id="rodape-link" href="https://wa.me/5516997000940" target="_blank" rel="noopener">WhatsApp (16) 99700-0940</a><br>santaserafina.com.br</p>
+  <img class="pe-flor" src="img/ss-flor-oliva.png" alt="" width="1000" height="238">
   <p class="pe-ano">2026 · Catálogo</p>
 </footer>
 
