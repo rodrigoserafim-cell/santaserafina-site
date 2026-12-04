@@ -803,8 +803,11 @@ var z=document.createElement("button");z.type="button";z.className="g-share";z.s
 function share(){var p=(typeof GAL!=="undefined"&&GAL.p)||null;if(!p)return;
 var url="https://santaserafina.com.br/p/"+p.s;
 var txt="Olha que linda essa peça da Santa Serafina: "+p.n;
-if(navigator.share){navigator.share({title:p.n,text:txt,url:url}).catch(function(){});}
-else{window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+url),"_blank","noopener");}}
+var wa="https://api.whatsapp.com/send?text="+encodeURIComponent(txt+"\n"+url);
+function irWa(){var w=window.open(wa,"_blank");if(!w)location.href=wa;}
+var inApp=/Instagram|FBAN|FBAV|FB_IAB|Line\/|WhatsApp/i.test(navigator.userAgent||"");
+if(navigator.share&&!inApp){navigator.share({title:p.n,text:txt,url:url}).catch(function(e){if(!e||e.name!=="AbortError")irWa();});}
+else{irWa();}}
 b.addEventListener("click",share);z.addEventListener("click",function(e){e.stopPropagation();share();});})();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
