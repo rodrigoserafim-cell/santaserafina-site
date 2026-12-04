@@ -378,6 +378,10 @@ dialog{background:var(--fundo)}
 .abre{width:auto;max-width:440px;margin:10px auto 30px}
 .abre img{height:auto!important;aspect-ratio:4/5}
 }
+.g-share{all:unset;cursor:pointer;position:absolute;right:14px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(231,227,215,.92);color:var(--tinta);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.g-share svg{width:18px;height:18px}
+.dlg-env{background:transparent!important;color:#293644!important;border:1px solid #293644;margin-top:10px;width:100%;box-sizing:border-box;cursor:pointer}
+.dlg-env svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px}
 </style>
 </head>
 <body>
@@ -459,6 +463,7 @@ dialog{background:var(--fundo)}
     <p class="mat-tag" id="dlg-mat" hidden></p>
     <button type="button" class="btn add" id="dlg-add" data-n=""><span class="t">Adicionar</span></button>
     <a class="btn" id="dlg-pedir" target="_blank" rel="noopener">Pedir pelo WhatsApp</a>
+    <button type="button" class="btn dlg-env" id="dlg-env"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span class="t">Compartilhar peça</span></button>
     <a class="dlg-so" id="dlg-so" hidden style="display:none" target="_blank" rel="noopener">ou pedir só esta peça pelo WhatsApp</a>
     <details class="info"><summary>Embalagem para presente</summary><p>Cada peça sai pronta para presentear: caixa branca com visor, papel de seda e laço de cetim na cor que combina com ela.</p></details>
     <details class="info"><summary>Pedido e pagamento</summary><p>O pedido é feito pelo WhatsApp. Lá combinamos juntas o frete, a forma de pagamento e o envio.</p></details>
@@ -792,7 +797,17 @@ window.addEventListener("hashchange", () => {
     if("IntersectionObserver" in window){new IntersectionObserver(upd,{rootMargin:"-100px 0px 0px 0px"}).observe(m);}
     window.addEventListener("scroll",upd,{passive:true});upd();})();
     </script>
-    <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+    <script>
+(function(){var b=document.getElementById("dlg-env");if(!b)return;
+var z=document.createElement("button");z.type="button";z.className="g-share";z.setAttribute("aria-label","Compartilhar peça");z.innerHTML=b.querySelector("svg").outerHTML;var gl=document.querySelector(".galeria");if(gl)gl.appendChild(z);
+function share(){var p=(typeof GAL!=="undefined"&&GAL.p)||null;if(!p)return;
+var url="https://santaserafina.com.br/p/"+p.s;
+var txt="Olha que linda essa peça da Santa Serafina: "+p.n;
+if(navigator.share){navigator.share({title:p.n,text:txt,url:url}).catch(function(){});}
+else{window.open("https://wa.me/?text="+encodeURIComponent(txt+"\n"+url),"_blank","noopener");}}
+b.addEventListener("click",share);z.addEventListener("click",function(e){e.stopPropagation();share();});})();
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 (function(){
   function ev(n){ try{ window.va('pageview',{route:'/evento/'+n, path:'/evento/'+n}); }catch(e){} }
   document.addEventListener('click', function(e){
