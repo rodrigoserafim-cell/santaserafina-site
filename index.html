@@ -374,7 +374,11 @@ dialog{background:var(--fundo)}
     .filtros{transition:opacity .25s ease}
     .filtros:not(.solta){opacity:0;pointer-events:none}
     #filtros-marco{height:1px}
-    </style>
+    @media (min-width:700px){
+.abre{width:auto;max-width:440px;margin:10px auto 30px}
+.abre img{height:auto!important;aspect-ratio:4/5}
+}
+</style>
 </head>
 <body>
 <div class="bf-faixa bf-only" hidden><b>Black Friday</b> · medalhas de R$&nbsp;89 por R$&nbsp;69 · <a href="#black">até&nbsp;30/11</a></div>
