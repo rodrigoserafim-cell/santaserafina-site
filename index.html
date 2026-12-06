@@ -390,6 +390,7 @@ dialog{background:var(--fundo)}
 .dlg-pq{background:none!important;color:#35351D!important;padding:0!important;font-weight:600;font-size:.86rem!important;margin:0 0 8px!important;display:block!important;text-align:center}
 .pq-leg{font-family:"kinesis-pro-3",Georgia,serif!important;font-style:italic;font-weight:400!important;text-transform:none!important;letter-spacing:.02em!important;font-size:1rem!important;color:#665F55!important;margin:0 0 6px!important}
 .dlg-pq{font-family:"kinesis-pro-3",Georgia,serif!important;font-style:italic;font-weight:400!important;text-transform:none!important;letter-spacing:.02em!important;font-size:1.05rem!important;color:#665F55!important}
+.dlg-pq[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -573,7 +574,7 @@ function desenhar(){
     itens.forEach(([p,i]) => { let g = grupos.find(x => x.g === p.g); if (!g) { g = {g:p.g, itens:[]}; grupos.push(g); } g.itens.push([p,i]); });
     grupos.forEach(g => {
       const d = document.createElement("div"); d.className = "grupo";
-      if (g.g) d.innerHTML = `<h3>${g.g}</h3>`;
+      if (g.g && id !== "sale") d.innerHTML = `<h3>${g.g}</h3>`;
       const grade = document.createElement("div"); grade.className = "grade";
       g.itens.forEach(([p,i]) => grade.appendChild(card(p,i)));
       d.appendChild(grade); s.appendChild(d);
@@ -655,7 +656,7 @@ function abrir(idx){
   });
   mostrar(0);
   document.getElementById("dlg-titulo").textContent = p.n;
-  document.getElementById("dlg-cat").textContent = (CATN[p.c] || "") + " · " + String(idx+1).padStart(3,"0");
+  document.getElementById("dlg-cat").textContent = (CATN[p.c] || "") + " · " + (p.g ? p.g : String(idx+1).padStart(3,"0"));
   const _mt = document.getElementById("dlg-mat"), _tx = p.n + " " + p.d;
   const _m = /quartzo|ágata|agata|citrino|pedra natural|pedras naturais/i.test(_tx) ? "Pedra natural" : (/resina/i.test(_tx) ? "Resina" : "");
   _mt.hidden = !_m; _mt.textContent = _m; _mt.className = "mat-tag" + (_m === "Pedra natural" ? " pn" : "");
