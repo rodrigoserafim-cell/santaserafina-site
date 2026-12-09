@@ -828,7 +828,7 @@ if(!location.hash){window.scrollTo(0,0);window.addEventListener("load",function(
 (function(){var b=document.getElementById("ao-topo");if(!b)return;
 function upd(){b.classList.toggle("on",window.scrollY>window.innerHeight*1.2);}
 window.addEventListener("scroll",upd,{passive:true});upd();
-b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});})();
+b.addEventListener("click",function(){try{var t=document.querySelector(".filtros button");if(t&&typeof atual!=="undefined"&&atual!=="todos"){t.click();}}catch(e){}setTimeout(function(){window.scrollTo({top:0,behavior:"smooth"});},30);});})();
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
 (function(){
