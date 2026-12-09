@@ -391,6 +391,7 @@ dialog{background:var(--fundo)}
 .pq-leg{font-family:"kinesis-pro-3",Georgia,serif!important;font-style:italic;font-weight:400!important;text-transform:none!important;letter-spacing:.02em!important;font-size:1rem!important;color:#665F55!important;margin:0 0 6px!important}
 .dlg-pq{font-family:"kinesis-pro-3",Georgia,serif!important;font-style:italic;font-weight:400!important;text-transform:none!important;letter-spacing:.02em!important;font-size:1.05rem!important;color:#665F55!important}
 .dlg-pq[hidden]{display:none!important}
+#dlg-selo[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -462,7 +463,7 @@ dialog{background:var(--fundo)}
 <dialog id="dlg" aria-labelledby="dlg-titulo">
   <div class="dlg-in">
     <button class="fechar fx" id="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    <div class="moldura galeria"><img id="dlg-foto" alt=""><button class="seta ant" id="g-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta prox" id="g-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="pontos" id="g-pontos"></div>
+    <div class="moldura galeria"><img id="dlg-foto" alt=""><span class="selo" id="dlg-selo" hidden>Esgotado</span><button class="seta ant" id="g-ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="seta prox" id="g-prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div class="pontos" id="g-pontos"></div>
     <div class="thumbs" id="dlg-thumbs"></div>
     <p class="dlg-cat" id="dlg-cat"></p>
     <h4 id="dlg-titulo"></h4>
@@ -664,7 +665,7 @@ function abrir(idx){
   document.getElementById("dlg-desc").textContent = p.d; { const q=document.getElementById("dlg-pq"); if(q) q.hidden=!p.pq; }
   const dp=document.getElementById("dlg-pedir"); dp.href = p.x ? linkAvise(p.n) : linkPedidoP(p); dp.textContent = p.x ? "Esgotado · Avise-me quando chegar" : "Pedir pelo WhatsApp";
   const da=document.getElementById("dlg-add"), so=document.getElementById("dlg-so");
-  da.hidden = !!p.x; so.hidden = !!p.x; dp.hidden = !p.x; da.dataset.n = p.n; so.href = linkPedidoP(p);
+  da.hidden = !!p.x; so.hidden = !!p.x; document.getElementById("dlg-selo").hidden = !p.x; dp.hidden = !p.x; da.dataset.n = p.n; so.href = linkPedidoP(p);
   document.getElementById("dlg-cep").hidden = !!p.x; dlgProd = p; montarEnvio();
   da.innerHTML = BAG + '<span class="t"></span>'; atualizarSacola();
   da.querySelector(".t").textContent = naSacola(p.n) ? "Na sacola · ver sacola" : "Adicionar à sacola";
