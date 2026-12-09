@@ -676,7 +676,7 @@ dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 const h = location.hash.slice(1);
 if (h === "black" && !bfAtiva) atual = "todos";
 else if (CATS.some(c => c[0] === h)) atual = h;
-else { try{ const s = localStorage.getItem("cat3"); if (!bfAtiva && s && s !== "black" && CATS.some(c=>c[0]===s)) atual = s; }catch(e){} }
+
 /* menu shop */
 (function(){
   const box = document.getElementById("shop-lista"); if (!box) return;
