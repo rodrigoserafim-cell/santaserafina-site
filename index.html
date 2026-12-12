@@ -395,6 +395,7 @@ dialog{background:var(--fundo)}
 </style>
 <link rel="preload" as="image" href="img/hero-arvore-modelo-p.jpg" fetchpriority="high">
 <style>.abre img,.moldura img{background:#E7E3D7}</style>
+<script>function irInicioLista(){var m=document.getElementById("filtros-marco")||document.getElementById("lista");if(!m)return;var t=m.getBoundingClientRect().top+window.scrollY;window.scrollTo(0,Math.max(0,t-2));}</script>
 </head>
 <body>
 <div class="bf-faixa bf-only" hidden><b>Black Friday</b> · medalhas de R$&nbsp;89 por R$&nbsp;69 · <a href="#black">até&nbsp;30/11</a></div>
@@ -525,7 +526,7 @@ CATS.forEach(([id, nome]) => {
   const b = document.createElement("button");
   if (id === "black" && !bfAtiva) return;
   b.className = "chip" + (id === "black" || id === "sale" ? " chip-bf" : ""); b.textContent = nome; b.dataset.cat = id;
-  b.onclick = () => { atual = id; desenhar(); try{ localStorage.setItem("cat3", id) }catch(e){} filtros.scrollIntoView({block:"start"}); };
+  b.onclick = () => { atual = id; desenhar(); try{ localStorage.setItem("cat3", id) }catch(e){} irInicioLista(); };
   filtros.appendChild(b);
 });
 
@@ -688,7 +689,7 @@ else if (CATS.some(c => c[0] === h)) atual = h;
     if (!n) return;
     const a = document.createElement("a"); a.href = "#" + id; a.dataset.cat = id;
     a.innerHTML = `${CATN[id] || nome}<sup>(${String(n).padStart(2,"0")})</sup>`;
-    a.onclick = (e) => { e.preventDefault(); const c = document.querySelector('.chip[data-cat="' + id + '"]'); if (c) c.click(); document.querySelector(".filtros").scrollIntoView({behavior:"smooth"}); };
+    a.onclick = (e) => { e.preventDefault(); const c = document.querySelector('.chip[data-cat="' + id + '"]'); if (c) c.click(); irInicioLista(); };
     box.appendChild(a);
   });
 })();
