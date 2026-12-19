@@ -769,12 +769,14 @@ function desenhar(){
   const cats = atual === "todos" ? CATS.filter(c => c[0] !== "todos" && c[0] !== "black") : CATS.filter(c => c[0] === atual);
   const ehSale = (p,id) => id === "sale" ? !!p.de : (p.c === id && !(atual === "todos" && p.de));
   cats.forEach(([id, nome]) => {
-    const itens = PRODUTOS.map((p,i)=>[p,i]).filter(([p]) => ehSale(p,id) && !temBF(p)).sort((a,b) => id === "sale" ? (!!a[0].x - !!b[0].x) : 0);
+    const itens = PRODUTOS.map((p,i)=>[p,i]).filter(([p]) => ehSale(p,id) && !temBF(p)).sort((a,b) => !!a[0].x - !!b[0].x);
     if (!itens.length) return;
     const s = document.createElement("section"); s.className = "secao";
     s.innerHTML = (OPEN[id] ? `<figure class="abre"><img loading="lazy" src="${OPEN[id]}" alt=""></figure>` : "") + `<h2 class="titulo">${nome}</h2>` + (INTROS[id] ? `<p class="intro">${INTROS[id]}</p>` : "");
     const grupos = [];
-    itens.forEach(([p,i]) => { let g = grupos.find(x => x.g === p.g); if (!g) { g = {g:p.g, itens:[]}; grupos.push(g); } g.itens.push([p,i]); });
+    const temGrupo = itens.some(([p]) => p.g), esgG = {g: temGrupo ? (LANG === "en" ? "Sold out" : LANG === "es" ? "Agotadas" : "Esgotadas") : null, itens: []};
+    itens.forEach(([p,i]) => { if (p.x) { esgG.itens.push([p,i]); return; } let g = grupos.find(x => x.g === p.g); if (!g) { g = {g:p.g, itens:[]}; grupos.push(g); } g.itens.push([p,i]); });
+    if (esgG.itens.length) grupos.push(esgG);
     grupos.forEach(g => {
       const d = document.createElement("div"); d.className = "grupo";
       if (g.g && id !== "sale") d.innerHTML = `<h3>${g.g}</h3>`;
